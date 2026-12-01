@@ -1,0 +1,8 @@
+[Unit]
+Description=Orca auto-update check
+
+[Service]
+Type=oneshot
+ExecStart=@@UPDATE_BIN@@ --auto
+IOSchedulingClass=idle
+Nice=10
