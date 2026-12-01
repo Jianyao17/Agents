@@ -164,10 +164,10 @@ cmd_self_update() {
     esac
   done
   if [ -z "$from" ]; then
-    if [ -f "$SCRIPT_DIR/setup-orca.sh" ]; then
-      from="$SCRIPT_DIR/setup-orca.sh"
+    if [ -f "$SCRIPT_DIR/setup.sh" ]; then
+      from="$SCRIPT_DIR/setup.sh"
     else
-      die "No source tree found. Use --from /path/to/Orca/setup-orca.sh."
+      die "No source tree found. Use --from /path/to/orca/setup.sh."
     fi
   fi
   [ -f "$from" ] || die "Source script not found: $from"

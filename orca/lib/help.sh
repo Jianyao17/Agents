@@ -17,7 +17,7 @@ usage() {
 Orca headless setup and manager (Linux)
 
 Usage:
-  setup-orca.sh [command] [options]
+  setup.sh [command] [options]
 
 Commands:
   install        Install or reinstall the headless Orca server
@@ -49,14 +49,14 @@ Global options:
   --json         JSON output where supported
 
 Examples:
-  ./setup-orca.sh install --network lan --port 6768
-  ./setup-orca.sh install --network tailscale
-  ./setup-orca.sh update --check
-  ./setup-orca.sh update --auto
-  ./setup-orca.sh network use tailscale
-  ./setup-orca.sh pair --mobile
-  ./setup-orca.sh status --json
-  ./setup-orca.sh uninstall --purge
+  ./setup.sh install --network lan --port 6768
+  ./setup.sh install --network tailscale
+  ./setup.sh update --check
+  ./setup.sh update --auto
+  ./setup.sh network use tailscale
+  ./setup.sh pair --mobile
+  ./setup.sh status --json
+  ./setup.sh uninstall --purge
 
 No sudo. Everything is installed under $HOME.
 EOF
@@ -144,7 +144,7 @@ help_self_update() {
   cat <<'EOF'
 orca-server self-update [--from PATH]
 
-Copies a syntax-checked setup-orca.sh plus its lib/ and templates/ to
+Copies a syntax-checked setup.sh plus its lib/ and templates/ to
 ~/.local/bin and ~/.local/lib/orca.
 EOF
 }

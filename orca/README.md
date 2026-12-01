@@ -14,7 +14,7 @@ and no TUI dependencies beyond Bash and coreutils.
 ## Install
 
 ```sh
-./setup-orca.sh install --network lan
+./setup.sh install --network lan
 ```
 
 The installer prints an environment/plan table, asks for confirmation, then:
@@ -23,15 +23,15 @@ The installer prints an environment/plan table, asks for confirmation, then:
 2. Verifies the published SHA-256 checksum.
 3. Installs the release under `~/.local/opt/orca/releases/<version>`.
 4. Atomically switches the `current` symlink.
-5. Writes config, then installs management scripts, libraries, templates, and the systemd user service.
+5. Writes config, then installs management scripts, libraries, templates, and the systemd user service, and copies agent instructions to `~/.agents/AGENTS.md`.
 6. Starts Orca and checks that the runtime is reachable.
 
 Useful variants:
 
 ```sh
-./setup-orca.sh install --network tailscale
-./setup-orca.sh install --version 1.4.284 --port 6768
-./setup-orca.sh install --dry-run --yes
+./setup.sh install --network tailscale
+./setup.sh install --version 1.4.284 --port 6768
+./setup.sh install --dry-run --yes
 ```
 
 ## Commands
@@ -62,7 +62,7 @@ After installation the same commands are available as `orca-server` (and
 Run without arguments in a terminal:
 
 ```sh
-./setup-orca.sh
+./setup.sh
 ```
 
 The menu is drawn immediately; the latest release is fetched in the background
@@ -87,11 +87,11 @@ menu. Set `--json`, redirect stderr, or use `TERM=dumb` to disable animation.
 
 ## Repository layout
 
-The code is split into small modules; `setup-orca.sh` is only the entrypoint.
+The code is split into small modules; `setup.sh` is only the entrypoint.
 
 ```text
-Orca/
-├── setup-orca.sh           # globals, module loading, CLI dispatch
+orca/
+├── setup.sh           # globals, module loading, CLI dispatch
 ├── lib/
 │   ├── common.sh           # output, logging, prompts, validation, templates
 │   ├── ui.sh               # boxes, key-driven menus, prompts, loading bars
@@ -146,9 +146,9 @@ the `current` symlink is enough to change versions.
 ```text
 ~/.local/bin/
 ├── orca-ide -> ~/.local/opt/orca/current/bin/orca-ide
-├── orca-server             # copy of setup-orca.sh
+├── orca-server             # copy of setup.sh
 ├── orca-update             # wrapper: orca-server update "$@"
-└── orca-setup              # copy of setup-orca.sh
+└── orca-setup              # copy of setup.sh
 
 ~/.local/lib/orca/
 ├── lib/                    # installed modules
