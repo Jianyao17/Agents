@@ -1,20 +1,25 @@
-# Explore: [Idea / Feature Name]
+---
+title: "[Idea / Feature Name]"
+stage: implementation-detail
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+---
 
-> **Current Stage:** Implementation Detail Exploration
+# Explore: [Idea / Feature Name]
 
 ## 1. Objective & Expected Behavior
 
 ### Problem and Objective
 
-[Summarize the problem being solved and the intended outcome. Preserve the essential context from the previous stage without repeating the entire exploration.]
+[Summarize the problem being solved and the intended outcome in plain language. Use short paragraphs of two to four sentences. Do not mention file paths, folder names, symbols, or line numbers here; keep that evidence in the relevant design section. Preserve the essential context from the previous stage without repeating the entire exploration.]
 
 ### Expected Behavior
 
-[Describe what the user or system should observe. Include relevant inputs, outputs, workflows, state changes, and success or failure behavior.]
+[Describe what the user or system should observe. Prefer short prose paragraphs over bullets. Include relevant inputs, outputs, workflows, state changes, and success or failure behavior.]
 
 ### Scope & Boundaries
 
-[Define what this solution includes and excludes. Record relevant constraints, compatibility expectations, and dependencies.]
+[Define what this solution includes and excludes. Record relevant constraints, compatibility expectations, and dependencies. Bullets are allowed when each point is clear and self-contained.]
 
 [Use concrete scenarios or examples when they make the expected behavior less ambiguous.]
 
@@ -22,25 +27,23 @@
 
 ### Proposed Solution
 
-[Describe the selected solution and how it addresses the objective. Explain the overall approach and the reasons behind important design choices.]
+[Describe the selected solution and how it addresses the objective in prose first. Explain the overall approach and the reasons behind important design choices. Add a diagram or table afterward only if it improves understanding.]
 
 ### Architecture & Responsibilities
 
 [Describe the relevant components, their responsibilities, and how they interact. Inspect the existing codebase when repository-specific facts materially affect the design.]
 
-[Place an architecture diagram, component relationship diagram, or data-flow diagram here when it improves understanding.]
+[Place an architecture diagram, component relationship diagram, or data-flow diagram here when it improves understanding. Introduce it in prose before it appears.]
 
 ### Behavior & Logic
 
-[Explain the important algorithms, workflows, decision points, validation rules, and state transitions.]
-
-[Place flowcharts, sequence diagrams, pseudocode, or code sketches alongside the logic they explain. Clearly label proposed examples and unverified details.]
+[Explain the important algorithms, workflows, decision points, validation rules, and state transitions in prose. Place flowcharts, sequence diagrams, pseudocode, or code sketches next to the logic they explain. Introduce each illustration in prose and explain what it shows; never leave a code block or diagram as a standalone exhibit.]
 
 ### Interfaces & Data
 
 [Describe relevant APIs, function contracts, data structures, configuration, persistence, events, or external integrations, as applicable.]
 
-[Specify important inputs, outputs, invariants, error conditions, and compatibility considerations. Do not invent existing interfaces; distinguish proposed interfaces from verified ones.]
+[Specify important inputs, outputs, invariants, error conditions, and compatibility considerations. Introduce code or schema examples in prose and explain the relevant parts. Do not invent existing interfaces; distinguish proposed interfaces from verified ones.]
 
 ## 3. Affected Areas & Expected Changes
 
@@ -69,7 +72,7 @@
 
 [Record significant risks and practical ways to reduce or verify them. Omit this subsection if the risks are negligible or already covered clearly elsewhere.]
 
-[Include a small scenario table or diagram within the relevant subsection when it makes a complex condition easier to understand.]
+[Include a small scenario table or diagram within the relevant subsection when it makes a complex condition easier to understand. Introduce it in prose first.]
 
 ## 5. Design Decisions
 
@@ -126,12 +129,13 @@
 
 [Record questions that remain unresolved after the design work. Include only questions that could materially affect the implementation or its correctness.]
 
-### [Question or Unknown]
+#### [Clear question]
 
-- **Question:** [What remains unclear?]
-- **Impact:** [What could go wrong or change if this is answered differently?]
-- **Resolution:** [User clarification, safe investigation, experiment with permission when necessary, or implementation-time verification.]
-- **Blocking:** [Does this prevent a reliable implementation, or can it be investigated safely during implementation?]
+[Optional: one short paragraph of context. State whether the question blocks implementation.]
+
+**Recommended answer:**
+- [Recommended resolution or default]
+- [Condition, trade-off, or consequence to consider]
 
 ## 10. Current Conclusion
 
@@ -147,7 +151,7 @@
 
 [Assess whether the specification is sufficiently clear for implementation. Explain any critical blockers or uncertainty that remains.]
 
-**Readiness:** [Exploring / Needs Clarification / Ready for Review / Ready for Implementation]
+**Readiness:** [Draft / Needs Clarification / Ready for Review / Ready for Implementation]
 
 [Readiness is a technical assessment, not implementation authorization. The user decides whether the exploration should advance or be considered ready. Coding still requires explicit authorization unless already authorized within a clearly defined scope.]
 

@@ -1,20 +1,25 @@
-# Explore: [Idea / Feature Name]
+---
+title: "[Idea / Feature Name]"
+stage: idea-exploration
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+---
 
-> **Current Stage:** Idea Exploration
+# Explore: [Idea / Feature Name]
 
 ## 1. Objective & Problem
 
 ### Problem Statement
 
-[Describe the problem, unmet need, opportunity, or current limitation. Explain why it matters.]
+[Explain the problem, unmet need, opportunity, or current limitation in plain language. Use short paragraphs of two to four sentences. Do not mention file paths, folder names, symbols, or line numbers here; keep that evidence for Scope & Context. Use bullets only when they make the explanation clearer.]
 
 ### Desired Outcome
 
-[Describe what should improve or become possible as a result of solving the problem.]
+[Describe what should improve or become possible. Prefer short prose paragraphs over bullets. If a list is genuinely clearer, keep it short and make each outcome concrete and observable.]
 
 ### Scope & Context
 
-[Describe the relevant users, systems, workflows, boundaries, and known constraints. Include only context that materially affects the exploration.]
+[Describe the relevant users, systems, workflows, boundaries, and known constraints. Bullets are allowed here, but each point must be clear and self-contained. Include verified technical evidence—relevant files, symbols, conventions, or constraints—when it materially affects the exploration.]
 
 ## 2. Idea Exploration
 
@@ -22,9 +27,9 @@
 
 ### Proposed Direction
 
-[Describe the currently promising direction, how it would work at a conceptual level, and which parts of the problem it addresses.]
+[Explain the promising direction in two to four short paragraphs: how it works at a conceptual level, which parts of the problem it addresses, and why it is preferable. Distinguish an initial proposal from a decision the user has accepted.]
 
-[Explain the reasoning behind this direction. Distinguish an initial proposal from a decision that the user has accepted.]
+[After the prose, add a diagram, flow, or table only if it makes the direction easier to understand. Introduce it in prose and explain what it shows.]
 
 ### Alternative Ideas
 
@@ -36,24 +41,19 @@
 
 [Describe another viable approach. Include only alternatives that provide a meaningful difference in behavior, complexity, constraints, or trade-offs.]
 
-### Reasoning & Trade-offs
-
-[Explain the factors that matter when evaluating the possible approaches: simplicity, flexibility, maintainability, compatibility, reliability, security, cost, dependencies, user experience, or other relevant considerations.]
-
-[Where useful, compare the approaches in a concise table or explain the trade-offs directly in prose.]
-
-[Place diagrams, examples, pseudocode, or other illustrations here when they clarify the reasoning or the proposed direction. Do not create a separate illustrations section.]
+[If a comparison table helps, place it after the relevant prose. Do not add a separate Reasoning & Trade-offs section.]
 
 ## 3. Open Questions
 
-[Record unresolved questions that could materially affect the problem understanding, choice of direction, requirements, or later implementation. Omit this section if there are no meaningful open questions.]
+[Record only questions that could materially affect the problem understanding, choice of direction, requirements, or later implementation. Omit this section if there are no meaningful open questions.]
 
-### [Question or Unknown]
+#### [Clear question]
 
-- **Question:** [What remains unclear?]
-- **Why it matters:** [What decision or outcome could be affected?]
-- **Resolution:** [User clarification, documentation research, code inspection, experiment, or another suitable method.]
-- **Impact:** [Does this block choosing a direction, or can it safely remain unresolved for now?]
+[Optional: one short paragraph of context if the question is not self-explanatory.]
+
+**Recommended answer:**
+- [Recommended resolution or default]
+- [Condition, trade-off, or consequence to consider]
 
 ## 4. Current Conclusion
 
