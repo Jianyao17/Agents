@@ -45,6 +45,7 @@ agents/
 └── lib/
     ├── provision.sh  # provision — the ordered pipeline
     ├── user.sh       # create-user, status, remove + subuid/linger/registry
+    ├── workspace.sh  # workspace — projects/experiments/worktrees layout
     ├── docker.sh     # install-docker + rootless binaries/daemon/context
     └── tools.sh      # tools — sample extension, install packages per agent
 ```
@@ -60,6 +61,7 @@ one piece.
 | ----------------------- | ------------------ | ----------------------------------------- |
 | `provision <name>`      | `lib/provision.sh` | the whole pipeline, safe to re-run        |
 | `create-user <name>`    | `lib/user.sh`      | account, subuid, linger, registry         |
+| `workspace <name>`      | `lib/workspace.sh` | projects/experiments/worktrees layout     |
 | `install-docker <name>` | `lib/docker.sh`    | rootless Docker into an existing account  |
 | `status [name]`         | `lib/user.sh`      | who is provisioned, daemon state          |
 | `remove <name>`         | `lib/user.sh`      | stop Docker + lingering, keep the account |
@@ -73,6 +75,7 @@ Options: `--dry-run`, `-y/--yes`, `-v/--verbose`, `--smoke`, `--repo`,
 ```sh
 ./setup.sh provision agent1 --dry-run        # preview, no sudo needed
 sudo ./setup.sh provision agent1 --smoke      # full run + container test
+sudo ./setup.sh workspace agent1              # projects/experiments/worktrees
 sudo ./setup.sh tools agent1 htop tmux        # give the agent some tools
 sudo ./setup.sh status
 sudo ./setup.sh remove agent1 --purge         # typed confirmation, or --force
@@ -126,6 +129,7 @@ To put a step into `provision`, add one call in `lib/provision.sh`:
 
 ```sh
 create_agent_user
+create_workspace
 ensure_deps
 install_rootless
 start_daemon

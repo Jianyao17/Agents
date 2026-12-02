@@ -352,6 +352,8 @@ load_modules
 source "$LIB_DIR/user.sh"
 # shellcheck source=lib/docker.sh
 source "$LIB_DIR/docker.sh"
+# shellcheck source=lib/workspace.sh
+source "$LIB_DIR/workspace.sh"
 # shellcheck source=lib/provision.sh
 source "$LIB_DIR/provision.sh"
 # shellcheck source=lib/tools.sh
