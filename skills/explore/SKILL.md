@@ -36,6 +36,56 @@ Read only the template needed for the current task. Read the Stage 2 template wh
 8. **One evolving artifact.** Stage 2 replaces the Stage 1 artifact. Do not maintain two competing canonical documents for the same exploration.
 9. **Implementation details must be grounded.** Verify repository-specific claims when relevant. Never invent existing files, symbols, APIs, or behavior.
 
+## Artifact Conventions
+
+These rules apply to both stages and take precedence over the template placeholders. Templates are structural guides, not exemptions from these conventions.
+
+### Frontmatter
+
+Every artifact begins with YAML frontmatter as its first content, before the H1 title:
+
+```yaml
+---
+title: "Settings Modal (Preferensi Pengguna)"
+stage: idea-exploration
+created: 2026-12-02
+updated: 2026-12-02
+---
+```
+
+- `title` — the artifact name without the `Explore:` prefix. The H1 carries the prefix.
+- `stage` — `idea-exploration` or `implementation-detail`; it must match the document structure.
+- `created` and `updated` — ISO dates (`YYYY-MM-DD`). Update `updated` on every substantive edit.
+- Do not duplicate stage as a blockquote or body line.
+
+### Writing Style
+
+- Keep paragraphs short: usually two to four sentences. Split a paragraph when it introduces a second idea or becomes a wall of text.
+- Use bullet points only when they improve scanability. Every bullet must be clear and self-contained.
+- Explain the idea before illustrating it. Prose comes first; diagrams, tables, and code follow.
+- Introduce an illustration in prose, and explain what it shows or what follows from it. Keep it next to the explanation it supports.
+- Do not create a heading whose only purpose is to host an illustration or code block.
+- Do not separate a code block from the prose that interprets it.
+- Distinguish facts, assumptions, proposals, and accepted decisions in the wording, not only through labels.
+
+### Structure
+
+- Do not add a standalone Reasoning & Trade-offs section in Stage 1. Explain the rationale inside Proposed Direction and compare alternatives inside Alternative Ideas.
+- Keep each illustration within the section it explains.
+
+### Objective & Problem
+
+- Do not mention file paths, folder names, class or function names, or line numbers in Problem Statement or Desired Outcome.
+- Explain the problem and the desired outcome in plain language that a reader can follow without opening the repository.
+- Put verified technical evidence—files, symbols, conventions, and constraints—in Scope & Context or the relevant design section.
+
+### Open Questions
+
+- Write each question as an H4 heading (`####`) that states the question clearly.
+- Do not use `Question`, `Why it matters`, `Resolution`, or `Impact` metadata bullets.
+- Add a short context paragraph only when the question is not self-explanatory. In Stage 2, state there whether the question blocks implementation.
+- Add a `Recommended answer:` bullet list with the suggested resolution and any condition or consequence.
+
 ## Workflow
 
 ### Step 1 — Identify the Request
@@ -122,6 +172,7 @@ When transitioning:
 6. Carry forward relevant context, rationale, constraints, accepted decisions, and unresolved questions.
 7. Do not retain obsolete exploratory sections merely to preserve the previous template.
 8. Do not silently discard important conclusions or change approved decisions.
+9. Update the frontmatter `stage` to `implementation-detail`.
 
 The replacement is a change of document structure and maturity, not permission to reinterpret approved decisions.
 
@@ -196,11 +247,11 @@ Do not rewrite the entire artifact after every user message. Make focused update
 
 Do not include a separate handoff section unless the user later requests one.
 
-Do not add a status metadata field. Use `Current Stage` to indicate whether the artifact is in Idea Exploration or Implementation Detail Exploration.
+Keep the frontmatter accurate. Change `stage` only when the user approves a stage transition, and update `updated` on every substantive edit. Frontmatter stage is structural; it never implies user approval or implementation authorization.
 
 ### Step 8 — Keep Illustrations Within Their Context
 
-Diagrams, flowcharts, tables, pseudocode, examples, and code snippets are supporting material, not mandatory standalone sections.
+Diagrams, flowcharts, tables, pseudocode, examples, and code snippets are supporting material, not mandatory standalone sections. Introduce them in prose and keep them next to the explanation they support; never leave a code block or diagram to speak for itself.
 
 Embed each illustration in the section it explains. For example:
 
@@ -209,7 +260,7 @@ Embed each illustration in the section it explains. For example:
 - A sequence diagram belongs near component interactions.
 - Pseudocode belongs near the relevant algorithm or logic explanation.
 - An API example belongs near the behavior or interface being specified.
-- A trade-off table may appear within the reasoning section when it improves clarity.
+- A trade-off comparison may appear inside Proposed Direction or Alternative Ideas when it improves clarity.
 
 Use illustrations when they communicate something more clearly than prose. Do not create them solely to populate the template.
 
