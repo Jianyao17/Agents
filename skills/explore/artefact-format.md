@@ -87,14 +87,14 @@ Section order: Why → What Changes → Non-Goals → Solution Options (optional
 - An alternative that changes the spec (different Requirements and Scenarios, not just the approach) needs its own artifact with its own `change-id`. Add only a one-line reference here.
 
 **Spec block (Requirements)**
-- Begin with `<!-- spec: capability=nama-capability -->`, one comment per capability. Capability names are kebab-case, verb-noun or noun (`user-auth`, `language-detection`), and cover one purpose each; split a capability whose description needs "dan".
-- Use the exact heading levels: `## ADDED Requirements`, `### Requirement:`, `#### Scenario:`. Never add or drop a `#`; a wrong level makes OpenSpec parsing fail silently.
+- Begin with `<!-- spec: capability=<name> -->`, one comment per capability. Use a kebab-case name that covers one purpose (`user-auth`, `language-detection`).
+- Use the exact heading levels: `## ADDED Requirements`, `### Requirement:`, `#### Scenario:`. Never add or drop a `#`.
 - Allowed operations: `## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`, `## RENAMED Requirements`.
 - **Numbering.** The number comes after the word, never before: `### Requirement: 1. ...`, `#### Scenario: 1a. ...` (requirement number + letter: 1a, 1b, 2a). Numbers are never reused or shifted. Deleting a requirement leaves a gap, which is fine; a new requirement takes the next number. User comments and Verification refer to these numbers.
 - The requirement body uses `SHALL` or `MUST` in capitals; the rest of the sentence is Indonesian.
 - Every requirement has at least one Scenario written as `**WHEN**` and `**THEN**` bullets. A Scenario must be testable, because it becomes a candidate test.
 - Requirements describe observable behavior, not internal mechanics.
-- **MODIFIED:** open the existing spec at `openspec/specs/<capability>/spec.md`, copy the entire old requirement block (header through all scenarios), then edit it. Never write a partial block. If the requirement is not truly changing, use ADDED instead.
+- **MODIFIED:** include the complete requirement block (header through all scenarios), never a partial edit.
 - **REMOVED:** must include `**Reason**:` and `**Migration**:`.
 - **RENAMED:** use a `FROM:` and `TO:` list.
 
