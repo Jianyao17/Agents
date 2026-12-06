@@ -7,6 +7,8 @@ updated: YYYY-MM-DD
 
 # Explore: [Idea / Feature Name]
 
+**Goal:** [One sentence that states what this exploration aims to achieve.]
+
 ## 1. Objective & Problem
 
 ### Problem Statement
@@ -21,7 +23,14 @@ updated: YYYY-MM-DD
 
 [Describe the relevant users, systems, workflows, boundaries, and known constraints. Bullets are allowed here, but each point must be clear and self-contained. Include verified technical evidence—relevant files, symbols, conventions, or constraints—when it materially affects the exploration.]
 
-## 2. Idea Exploration
+## 2. User Review Required
+
+[Omit this section when no decision blocks progress. Otherwise list one to three items that need the user's attention before Stage 2. Point to Open Questions for detail.]
+
+> [!IMPORTANT]
+> [Decision that blocks Stage 2, with a pointer to the relevant Open Question.]
+
+## 3. Idea Exploration
 
 [Explore the problem and develop one or more plausible directions. The subsections below are optional and may be merged or reorganized.]
 
@@ -43,7 +52,7 @@ updated: YYYY-MM-DD
 
 [If a comparison table helps, place it after the relevant prose. Do not add a separate Reasoning & Trade-offs section.]
 
-## 3. Open Questions
+## 4. Open Questions
 
 [Record only questions that could materially affect the problem understanding, choice of direction, requirements, or later implementation. Omit this section if there are no meaningful open questions.]
 
@@ -55,7 +64,7 @@ updated: YYYY-MM-DD
 - [Recommended resolution or default]
 - [Condition, trade-off, or consequence to consider]
 
-## 4. Current Conclusion
+## 5. Current Conclusion
 
 ### Current Understanding
 

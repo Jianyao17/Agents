@@ -7,6 +7,8 @@ updated: YYYY-MM-DD
 
 # Explore: [Idea / Feature Name]
 
+**Goal:** [One sentence that states what this implementation should achieve.]
+
 ## 1. Objective & Expected Behavior
 
 ### Problem and Objective
@@ -23,7 +25,14 @@ updated: YYYY-MM-DD
 
 [Use concrete scenarios or examples when they make the expected behavior less ambiguous.]
 
-## 2. Solution Design
+## 2. User Review Required
+
+[Omit this section when nothing needs review. Otherwise highlight one to three blocking decisions, breaking changes, or significant design choices. Use a GitHub alert and point to the relevant section for detail.]
+
+> [!IMPORTANT]
+> [Decision or breaking change that needs approval before implementation.]
+
+## 3. Solution Design
 
 ### Proposed Solution
 
@@ -45,20 +54,25 @@ updated: YYYY-MM-DD
 
 [Specify important inputs, outputs, invariants, error conditions, and compatibility considerations. Introduce code or schema examples in prose and explain the relevant parts. Do not invent existing interfaces; distinguish proposed interfaces from verified ones.]
 
-## 3. Affected Areas & Expected Changes
+## 4. Change Map
 
-[Describe the parts of the existing system expected to change and why. Keep this section proportional to the task.]
+[Group changes by component and order them by dependency. Use one line per file with `[NEW]`, `[MODIFY]`, or `[DELETE]`. Keep detailed reasoning in the design sections.]
 
 ### [Component, Module, or Area]
 
-- **Current role:** [Describe existing behavior, if verified and relevant.]
-- **Expected change:** [Describe the intended modification or addition.]
-- **Reason:** [Explain which requirement or design decision motivates the change.]
-- **Dependencies:** [Identify relevant interactions or constraints.]
+- `[MODIFY]` `[file]` — [What changes and why.]
+- `[NEW]` `[file]` — [Purpose of the new file.]
+- `[DELETE]` `[file]` — [Why it is removed.]
 
-[Use additional subsections only for areas that meaningfully differ. Treat unverified repository paths, symbols, and implementation assumptions as provisional.]
+---
 
-## 4. Constraints, Edge Cases & Risks
+### [Another Component]
+
+- `[MODIFY]` `[file]` — [What changes and why.]
+
+[Use additional components only when they meaningfully differ. Treat unverified paths, symbols, and implementation assumptions as provisional.]
+
+## 5. Constraints, Edge Cases & Risks
 
 ### Constraints
 
@@ -74,7 +88,7 @@ updated: YYYY-MM-DD
 
 [Include a small scenario table or diagram within the relevant subsection when it makes a complex condition easier to understand. Introduce it in prose first.]
 
-## 5. Design Decisions
+## 6. Design Decisions
 
 [Record decisions that materially constrain the implementation. Distinguish accepted decisions from proposals and unresolved choices.]
 
@@ -87,7 +101,7 @@ updated: YYYY-MM-DD
 
 [Do not silently change an approved decision. If new evidence suggests a revision, explain the conflict and request approval before changing it.]
 
-## 6. Implementation Approach
+## 7. Implementation Approach
 
 [Describe the major implementation steps in a sensible dependency order. Focus on meaningful units of work rather than trivial coding actions.]
 
@@ -97,17 +111,21 @@ updated: YYYY-MM-DD
 
 [Adjust the number and detail of steps to the complexity of the feature. This is a proposed approach, not a claim that implementation has already occurred.]
 
-## 7. Verification Approach
+## 8. Verification Plan
 
 [Explain how correctness will be checked and which requirements or risks each important verification addresses.]
 
-### Automated Verification
+### Automated Tests
 
-[Describe relevant unit tests, integration tests, contract tests, static analysis, or other automated checks.]
+[Describe relevant unit tests, integration tests, contract tests, static analysis, or other automated checks. Include exact commands when they are known, and label them as proposed until executed.]
 
-### Manual or End-to-End Verification
+```bash
+[command]
+```
 
-[Describe manual workflows or end-to-end checks when automated verification alone is insufficient.]
+### Manual Verification
+
+[Describe the manual steps and the expected result.]
 
 ### Verification Constraints
 
@@ -115,7 +133,7 @@ updated: YYYY-MM-DD
 
 [Do not claim that a test has passed unless it has actually been executed and its result is known.]
 
-## 8. Acceptance Criteria
+## 9. Acceptance Criteria
 
 [Define observable, verifiable outcomes required for the feature to be considered complete. Criteria should describe behavior and results, not merely implementation tasks.]
 
@@ -125,7 +143,7 @@ updated: YYYY-MM-DD
 
 [Use scenarios, examples, or a Given/When/Then format when they make the expected result clearer. Omit irrelevant cases rather than adding boilerplate.]
 
-## 9. Open Questions
+## 10. Open Questions
 
 [Record questions that remain unresolved after the design work. Include only questions that could materially affect the implementation or its correctness.]
 
@@ -137,7 +155,7 @@ updated: YYYY-MM-DD
 - [Recommended resolution or default]
 - [Condition, trade-off, or consequence to consider]
 
-## 10. Current Conclusion
+## 11. Current Conclusion
 
 ### Design Summary
 

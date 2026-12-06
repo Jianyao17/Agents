@@ -15,14 +15,11 @@ The artifact is a synthesized record of the current understanding—not a transc
 
 This skill is inspired by the exploratory workflow of OpenSpec but is not an OpenSpec implementation. Do not require OpenSpec conventions, commands, or artifacts. Convert to another specification format only when explicitly requested.
 
-## Template Files
+## Artifact Format
 
-The templates are stored relative to this `SKILL.md`:
+Artifact shape is defined separately in `format.md`. Read it before creating or editing an artifact; it covers stage metadata, template selection, section rules, writing style, formatting, and open-question layout.
 
-- Stage 1 — `templates/explore.idea.md`
-- Stage 2 — `templates/explore.impl.md`
-
-Read only the template needed for the current task. Read the Stage 2 template when the user approves a transition; do not load both templates by default. These files are structural guides, not canonical exploration artifacts.
+The workflow below is about exploration, not document layout. Changing the artifact format should require editing `format.md` and the templates, not this file.
 
 ## Core Principles
 
@@ -35,56 +32,6 @@ Read only the template needed for the current task. Read the Stage 2 template wh
 7. **Persistent but concise.** Update the artifact when meaningful information changes; do not rewrite it on every conversational turn.
 8. **One evolving artifact.** Stage 2 replaces the Stage 1 artifact. Do not maintain two competing canonical documents for the same exploration.
 9. **Implementation details must be grounded.** Verify repository-specific claims when relevant. Never invent existing files, symbols, APIs, or behavior.
-
-## Artifact Conventions
-
-These rules apply to both stages and take precedence over the template placeholders. Templates are structural guides, not exemptions from these conventions.
-
-### Frontmatter
-
-Every artifact begins with YAML frontmatter as its first content, before the H1 title:
-
-```yaml
----
-title: "Settings Modal (Preferensi Pengguna)"
-stage: idea-exploration
-created: 2026-12-02
-updated: 2026-12-02
----
-```
-
-- `title` — the artifact name without the `Explore:` prefix. The H1 carries the prefix.
-- `stage` — `idea-exploration` or `implementation-detail`; it must match the document structure.
-- `created` and `updated` — ISO dates (`YYYY-MM-DD`). Update `updated` on every substantive edit.
-- Do not duplicate stage as a blockquote or body line.
-
-### Writing Style
-
-- Keep paragraphs short: usually two to four sentences. Split a paragraph when it introduces a second idea or becomes a wall of text.
-- Use bullet points only when they improve scanability. Every bullet must be clear and self-contained.
-- Explain the idea before illustrating it. Prose comes first; diagrams, tables, and code follow.
-- Introduce an illustration in prose, and explain what it shows or what follows from it. Keep it next to the explanation it supports.
-- Do not create a heading whose only purpose is to host an illustration or code block.
-- Do not separate a code block from the prose that interprets it.
-- Distinguish facts, assumptions, proposals, and accepted decisions in the wording, not only through labels.
-
-### Structure
-
-- Do not add a standalone Reasoning & Trade-offs section in Stage 1. Explain the rationale inside Proposed Direction and compare alternatives inside Alternative Ideas.
-- Keep each illustration within the section it explains.
-
-### Objective & Problem
-
-- Do not mention file paths, folder names, class or function names, or line numbers in Problem Statement or Desired Outcome.
-- Explain the problem and the desired outcome in plain language that a reader can follow without opening the repository.
-- Put verified technical evidence—files, symbols, conventions, and constraints—in Scope & Context or the relevant design section.
-
-### Open Questions
-
-- Write each question as an H4 heading (`####`) that states the question clearly.
-- Do not use `Question`, `Why it matters`, `Resolution`, or `Impact` metadata bullets.
-- Add a short context paragraph only when the question is not self-explanatory. In Stage 2, state there whether the question blocks implementation.
-- Add a `Recommended answer:` bullet list with the suggested resolution and any condition or consequence.
 
 ## Workflow
 
@@ -120,13 +67,13 @@ When locating an existing exploration:
 - Follow the configured storage and persistence conventions.
 - Do not assume that a file named `explore.idea.md` or `explore.impl.md` is itself the canonical artifact; these names identify templates unless configured otherwise.
 
-If no artifact exists and the user wants to begin an exploration, create one using `templates/explore.idea.md` in the configured location.
+If no artifact exists and the user wants to begin an exploration, create one using the Stage 1 structure defined in `format.md` in the configured location.
 
-When continuing or reviewing an existing artifact, use the template for its current stage; a review does not itself advance the stage. Treat templates as flexible outlines: omit or combine sections that add no value, add sections only when useful, and scale detail to the task's complexity.
+When continuing or reviewing an existing artifact, follow the structure defined in `format.md` for its current stage; a review does not itself advance the stage.
 
 ### Step 3 — Explore the Problem (Stage 1)
 
-Use `templates/explore.idea.md` as the structural guide.
+Follow the Stage 1 structure defined in `format.md`.
 
 Establish the problem, desired outcome, scope, constraints, and relevant context. Investigate potential approaches and alternatives where useful.
 
@@ -166,13 +113,13 @@ When transitioning:
 
 1. Preserve the meaning of the accepted exploration and all approved decisions.
 2. Re-evaluate unresolved questions and determine which ones block a reliable design.
-3. Use `templates/explore.impl.md` as the new structure.
+3. Use the Stage 2 structure defined in `format.md`.
 4. Develop the current artifact into the implementation specification.
 5. Replace the previous Stage 1 content with the Stage 2 content in the same canonical artifact.
 6. Carry forward relevant context, rationale, constraints, accepted decisions, and unresolved questions.
 7. Do not retain obsolete exploratory sections merely to preserve the previous template.
 8. Do not silently discard important conclusions or change approved decisions.
-9. Update the frontmatter `stage` to `implementation-detail`.
+9. Update stage metadata as defined in `format.md`.
 
 The replacement is a change of document structure and maturity, not permission to reinterpret approved decisions.
 
@@ -180,9 +127,9 @@ If the user has not approved a specific direction, do not disguise an agent-sele
 
 ### Step 5 — Develop the Implementation Specification (Stage 2)
 
-Use `templates/explore.impl.md` as the structural guide.
+Follow the Stage 2 structure defined in `format.md`.
 
-Describe the intended behavior, design, relevant architecture, important logic, affected code areas, constraints, implementation approach, verification approach, and acceptance criteria as appropriate.
+Describe the intended behavior, design, relevant architecture, important logic, affected areas, constraints, implementation approach, verification approach, and acceptance criteria as appropriate.
 
 Inspect the codebase when repository-specific design decisions depend on current reality. Verify important paths, symbols, conventions, and integration points before describing them as existing facts.
 
@@ -197,6 +144,7 @@ The specification may be considered technically ready when:
 - The intended behavior is clear enough to implement.
 - Important design decisions are settled or explicitly bounded.
 - Critical constraints and failure cases are addressed.
+- Any item the user must review before implementation is resolved or explicitly deferred.
 - Acceptance criteria are observable and verifiable.
 - No unresolved issue creates an unacceptable risk of implementing the wrong behavior.
 
@@ -240,33 +188,13 @@ After editing:
 - Keep unresolved questions that still matter.
 - Remove obsolete content when it no longer represents the current understanding.
 - Preserve accepted decisions unless their revision has been approved.
-- Keep examples and diagrams aligned with the text they illustrate.
 - Avoid duplicating information across sections.
 
 Do not rewrite the entire artifact after every user message. Make focused updates and review consistency.
 
-Do not include a separate handoff section unless the user later requests one.
+Update stage metadata only when the user approves a stage transition, as defined in `format.md`.
 
-Keep the frontmatter accurate. Change `stage` only when the user approves a stage transition, and update `updated` on every substantive edit. Frontmatter stage is structural; it never implies user approval or implementation authorization.
-
-### Step 8 — Keep Illustrations Within Their Context
-
-Diagrams, flowcharts, tables, pseudocode, examples, and code snippets are supporting material, not mandatory standalone sections. Introduce them in prose and keep them next to the explanation they support; never leave a code block or diagram to speak for itself.
-
-Embed each illustration in the section it explains. For example:
-
-- A workflow diagram belongs near the expected behavior or workflow description.
-- An architecture diagram belongs in the solution design.
-- A sequence diagram belongs near component interactions.
-- Pseudocode belongs near the relevant algorithm or logic explanation.
-- An API example belongs near the behavior or interface being specified.
-- A trade-off comparison may appear inside Proposed Direction or Alternative Ideas when it improves clarity.
-
-Use illustrations when they communicate something more clearly than prose. Do not create them solely to populate the template.
-
-Label illustrative or proposed code clearly. Never imply that a sketch has been tested or exists in the repository unless verified.
-
-### Step 9 — Implementation Authorization
+### Step 8 — Implementation Authorization
 
 Explore Skill is primarily for exploration and specification, not implementation.
 
@@ -279,7 +207,7 @@ When the artifact becomes technically ready:
 
 An explicit implementation request may authorize coding within the scope the user specified. If the scope is unclear or the request conflicts with an approved decision, clarify before proceeding.
 
-### Step 10 — Respond to the User
+### Step 9 — Respond to the User
 
 After meaningful work, give a concise summary of:
 
