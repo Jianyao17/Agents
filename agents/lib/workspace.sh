@@ -3,8 +3,9 @@
 #
 # Mirrors the directories named in the global agent instructions: repositories
 # in projects/, disposable work in experiments/, and isolated Git checkouts in
-# worktrees/. Creating them up front means every agent starts with the same
-# structure and the rules in AGENTS.md have somewhere to point.
+# worktrees/ (grouped by project). Creating them up front means every agent
+# starts with the same structure and the rules in AGENTS.md have somewhere to
+# point.
 
 register "workspace <name>" "create the standard projects/experiments/worktrees layout"
 
@@ -18,7 +19,7 @@ Create the standard workspace inside the agent's home:
 
   ~/projects      project repositories and source code
   ~/experiments   temporary experiments, prototypes, and disposable tests
-  ~/worktrees     isolated Git worktrees for parallel work
+  ~/worktrees     isolated Git worktrees, grouped by project
 
 Existing directories are kept; ownership and mode are corrected so the agent
 can write to them. The provision command calls this automatically.

@@ -42,9 +42,11 @@ Verification
 agents/
 ├── setup.sh          # core: colours, output, run()/as_sh(), package manager,
 │                     #       argument parsing, module loading, dispatch
+├── AGENTS.md         # template installed as ~<name>/.agents/AGENTS.md
 └── lib/
     ├── provision.sh  # provision — the ordered pipeline
     ├── user.sh       # create-user, status, remove + subuid/linger/registry
+    ├── instructions.sh # instructions — render AGENTS.md for an agent
     ├── workspace.sh  # workspace — projects/experiments/worktrees layout
     ├── docker.sh     # install-docker + rootless binaries/daemon/context
     └── tools.sh      # tools — sample extension, install packages per agent
@@ -60,7 +62,8 @@ one piece.
 | Command                 | Module             | Purpose                                   |
 | ----------------------- | ------------------ | ----------------------------------------- |
 | `provision <name>`      | `lib/provision.sh` | the whole pipeline, safe to re-run        |
-| `create-user <name>`    | `lib/user.sh`      | account, subuid, linger, registry         |
+| `create-user <name>`    | `lib/user.sh`      | account, subuid, linger, registry, AGENTS.md |
+| `instructions <name>`   | `lib/instructions.sh` | render and install `~/.agents/AGENTS.md` |
 | `workspace <name>`      | `lib/workspace.sh` | projects/experiments/worktrees layout     |
 | `install-docker <name>` | `lib/docker.sh`    | rootless Docker into an existing account  |
 | `status [name]`         | `lib/user.sh`      | who is provisioned, daemon state          |
@@ -76,6 +79,7 @@ Options: `--dry-run`, `-y/--yes`, `-v/--verbose`, `--smoke`, `--repo`,
 ./setup.sh provision agent1 --dry-run        # preview, no sudo needed
 sudo ./setup.sh provision agent1 --smoke      # full run + container test
 sudo ./setup.sh workspace agent1              # projects/experiments/worktrees
+sudo ./setup.sh instructions agent1           # refresh ~/.agents/AGENTS.md
 sudo ./setup.sh tools agent1 htop tmux        # give the agent some tools
 sudo ./setup.sh status
 sudo ./setup.sh remove agent1 --purge         # typed confirmation, or --force
@@ -140,6 +144,12 @@ your_step_here          # <- new
 
 ## Notes
 
+- `AGENTS.md` next to `setup.sh` is a template. `@@AGENT_USER@@` is replaced
+  with the account name, and `create-user`/`provision` install the result as
+  `~<name>/.agents/AGENTS.md`. Re-running either command refreshes it.
+- `workspace` creates `~/projects`, `~/experiments`, and `~/worktrees`. It does
+  not create `~/.artefact`; the explore skill creates artifact folders there
+  when needed.
 - The agent is **never** added to the host `docker` group, so it cannot reach
 the host's rootful daemon — only its own rootless one.
 - All agent-side commands run through `runuser` with `env -i`, so nothing from

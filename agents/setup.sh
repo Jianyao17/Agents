@@ -354,6 +354,8 @@ source "$LIB_DIR/user.sh"
 source "$LIB_DIR/docker.sh"
 # shellcheck source=lib/workspace.sh
 source "$LIB_DIR/workspace.sh"
+# shellcheck source=lib/instructions.sh
+source "$LIB_DIR/instructions.sh"
 # shellcheck source=lib/provision.sh
 source "$LIB_DIR/provision.sh"
 # shellcheck source=lib/tools.sh

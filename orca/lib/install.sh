@@ -27,16 +27,6 @@ activate_release() {
   return 1
 }
 
-install_agent_instructions() {
-  if [ -f "$SCRIPT_DIR/AGENTS.md" ]; then
-    mkdir -p "$HOME_DIR/.agents"
-    install -m 644 "$SCRIPT_DIR/AGENTS.md" "$HOME_DIR/.agents/AGENTS.md"
-    ok "Installed agent instructions to $HOME_DIR/.agents/AGENTS.md."
-  else
-    warn "No AGENTS.md found next to the setup script; skipping agent instructions."
-  fi
-}
-
 cmd_install() {
   require_not_root
   require_linux
@@ -129,7 +119,6 @@ cmd_install() {
     info "Would install release $version under $OPT_DIR."
     info "Would write $INSTALL_CONF and $SERVE_ENV."
     info "Would create management commands in $BIN_DIR."
-    info "Would copy AGENTS.md to $HOME_DIR/.agents/AGENTS.md."
     info "Would install and start $SERVICE on port $ORCA_PORT."
     [ "$ORCA_AUTO_UPDATE" = "1" ] && info "Would enable $UPDATE_TIMER."
     return 0
@@ -148,7 +137,6 @@ cmd_install() {
   write_install_conf
   write_serve_env
   install_management_files
-  install_agent_instructions
   install_service "$ORCA_PAIRING_ADDRESS"
   start_service
   if ! health_check; then

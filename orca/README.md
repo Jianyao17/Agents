@@ -23,7 +23,7 @@ The installer prints an environment/plan table, asks for confirmation, then:
 2. Verifies the published SHA-256 checksum.
 3. Installs the release under `~/.local/opt/orca/releases/<version>`.
 4. Atomically switches the `current` symlink.
-5. Writes config, then installs management scripts, libraries, templates, and the systemd user service, and copies agent instructions to `~/.agents/AGENTS.md`.
+5. Writes config, then installs management scripts, libraries, templates, and the systemd user service.
 6. Starts Orca and checks that the runtime is reachable.
 
 Useful variants:

@@ -94,13 +94,15 @@ create_agent_user() {
     # Dry-run: the account does not exist yet, so only print the rest.
     if [ "$DRY" -eq 0 ]; then die "user $NAME disappeared mid-run"; fi
     run loginctl enable-linger "$NAME"
-    registry_add
-    return 0
+  else
+    run install -d -m 700 -o "$NAME" -g "$(gid_of "$NAME")" "/run/user/$(uid_of "$NAME")"
+    run loginctl enable-linger "$NAME" || warn "could not enable lingering"
+    ok "lingering enabled (daemon survives logout)"
   fi
 
-  run install -d -m 700 -o "$NAME" -g "$(gid_of "$NAME")" "/run/user/$(uid_of "$NAME")"
-  run loginctl enable-linger "$NAME" || warn "could not enable lingering"
-  ok "lingering enabled (daemon survives logout)"
+  # AGENTS.md belongs to the account, so it is installed here with the name
+  # substituted in. Re-running create-user refreshes it.
+  install_agent_instructions
   registry_add
 }
 

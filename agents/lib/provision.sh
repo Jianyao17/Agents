@@ -10,13 +10,14 @@ help_provision() {
 $SELF provision <name> [--smoke] [--repo]
 
 1. create the agent user (home $HOME_ROOT/<name>, shell $DEF_SHELL)
-2. create the standard workspace (projects, experiments, worktrees)
-3. allocate a 65536 block in /etc/subuid and /etc/subgid
-4. enable lingering and create /run/user/<uid>
-5. install host dependencies (newuidmap, iptables, slirp4netns, ...)
-6. install rootless Docker inside the account
-7. start the daemon, create the docker context, make it the default
-8. verify the daemon answers
+2. install AGENTS.md with the agent name into ~/.agents/
+3. create the standard workspace (projects, experiments, worktrees)
+4. allocate a 65536 block in /etc/subuid and /etc/subgid
+5. enable lingering and create /run/user/<uid>
+6. install host dependencies (newuidmap, iptables, slirp4netns, ...)
+7. install rootless Docker inside the account
+8. start the daemon, create the docker context, make it the default
+9. verify the daemon answers
 
 Idempotent: re-running reuses the user and installs only what is missing.
 EOF
