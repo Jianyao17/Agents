@@ -24,7 +24,7 @@ updated: YYYY-MM-DD
 <!-- spec: capability=capability-name -->
 ## ADDED Requirements
 ### Requirement: 1. [Requirement title]
-Sistem SHALL [observable behavior].
+[Observable behavior in Indonesian].
 
 #### Scenario: 1a. [Scenario name]
 - **WHEN** [condition]

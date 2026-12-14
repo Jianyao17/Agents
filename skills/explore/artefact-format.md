@@ -50,7 +50,7 @@ updated: YYYY-MM-DD
 
 ## Writing rules (both stages)
 
-1. **Language.** Write the body in simple Indonesian. Keep section headings and OpenSpec keywords (`Why`, `ADDED Requirements`, `Requirement`, `Scenario`, `WHEN`, `THEN`, `SHALL`) in English. Write code, file, and command names as-is.
+1. **Language.** Write the body in simple Indonesian. Keep section headings and OpenSpec keywords (`Why`, `ADDED Requirements`, `Requirement`, `Scenario`, `WHEN`, `THEN`) in English. Write code, file, and command names as-is.
 2. **Short paragraphs.** At most 3 sentences per paragraph, and one topic per paragraph.
 3. **Fixed outline.** Follow the section order in this file. Do not add, reorder, or rename sections.
 4. **No filler.** Omit sections that do not apply. Never keep an empty section or fill one with "N/A".
@@ -91,7 +91,7 @@ Section order: Why → What Changes → Non-Goals → Solution Options (optional
 - Use the exact heading levels: `## ADDED Requirements`, `### Requirement:`, `#### Scenario:`. Never add or drop a `#`.
 - Allowed operations: `## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`, `## RENAMED Requirements`.
 - **Numbering.** The number comes after the word, never before: `### Requirement: 1. ...`, `#### Scenario: 1a. ...` (requirement number + letter: 1a, 1b, 2a). Numbers are never reused or shifted. Deleting a requirement leaves a gap, which is fine; a new requirement takes the next number. User comments and Verification refer to these numbers.
-- The requirement body uses `SHALL` or `MUST` in capitals; the rest of the sentence is Indonesian.
+- The requirement body is a plain Indonesian behavior statement. Do not add `SHALL` or `MUST`; the conversion to OpenSpec inserts the modal verb.
 - Every requirement has at least one Scenario written as `**WHEN**` and `**THEN**` bullets. A Scenario must be testable, because it becomes a candidate test.
 - Requirements describe observable behavior, not internal mechanics.
 - **MODIFIED:** include the complete requirement block (header through all scenarios), never a partial edit.
