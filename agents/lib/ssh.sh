@@ -5,14 +5,15 @@
 # belongs to, so the order is fixed: the account exists first, then the key.
 #
 #   sudo ./setup.sh create-user agent1
+#   sudo ./setup.sh ssh-grant agent1 "ssh-ed25519 AAAA... laptop -> agent1"
 #   sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub
 #
 # Every key installed here is recorded in $STATE_DIR/keys/<name>, so
 # `ssh-revoke` and `remove` take back exactly those keys and never touch one
 # that was put there by hand.
 
-register "ssh-grant <name> [keyfile]"  "install a public key for an account"
-register "ssh-revoke <name> [keyfile]" "remove keys this repo installed"
+register "ssh-grant <name> [key]"  "install a public key for an account"
+register "ssh-revoke <name> [key]" "remove keys this repo installed"
 register "ssh-status [name]"           "check ownership, modes, installed keys"
 
 # ---------------------------------------------------------------------------
@@ -42,30 +43,57 @@ forget_repo_keys() {
 # Reading keys
 # ---------------------------------------------------------------------------
 
-# Read public keys from a file (or stdin) and write them cleaned, one per line,
-# into $2. CRLF, blanks and comments are dropped. Dying on an empty result is
+# True when the argument is a public key line rather than a path.
+looks_like_key() {
+  printf '%s\n' "$1" | awk 'NF && $1 ~ /^(ssh-|ecdsa-|sk-)/ { f = 1; exit } END { exit !f }'
+}
+
+# Read public keys and write them cleaned, one per line, into $2.
+#
+# Three sources, in the order they are checked:
+#   /path/to/key.pub   a file
+#   "ssh-ed25519 ..."  the key line itself, for pasting
+#   "-" or nothing     standard input; on a terminal that means "paste, Ctrl-D"
+#
+# CRLF, blank lines and #comments are dropped. Dying on an empty result is
 # deliberate: "granted nothing" is never what someone meant to do.
 collect_keys() {
-  local src="$1" out="$2" label
+  local src="$1" out="$2" raw label
   label="${src:-stdin}"
   [ "$label" = "-" ] && label="stdin"
 
-  if [ -z "$src" ] || [ "$src" = "-" ]; then
-    if [ -t 0 ]; then
-      die "No key given. Pass a file, or pipe the key: $SELF ssh-grant $NAME < ~/.ssh/id_ed25519.pub"
-    fi
-    cat
+  raw="$(mktemp)"
+
+  if [ -n "$src" ] && [ "$src" != "-" ] && [ -f "$src" ]; then
+    [ -r "$src" ] || { rm -f "$raw"; die "cannot read key file: $src"; }
+    cat -- "$src" >"$raw"
+  elif [ -n "$src" ] && [ "$src" != "-" ] && looks_like_key "$src"; then
+    # Not a file but shaped like a key: treat the argument as the key line.
+    printf '%s\n' "$src" >"$raw"
+    label="the key you pasted"
+  elif [ -n "$src" ] && [ "$src" != "-" ]; then
+    rm -f "$raw"
+    die "not a file and not a public key: $src
+A public key line starts with ssh-ed25519, ssh-rsa, ecdsa-sha2- or sk-.
+If you pasted one, it must be quoted: ssh-grant $NAME \"ssh-ed25519 AAAA...\""
   else
-    [ -r "$src" ] || die "cannot read key file: $src"
-    cat -- "$src"
-  fi | tr -d '\r' | awk '
+    if [ -t 0 ]; then
+      [ "$src" = "-" ] ||
+        die "No key given. Pass a key, a file, or: $SELF ssh-grant $NAME -"
+      printf 'Paste the public key, then press Ctrl-D:\n' >&2
+    fi
+    cat >"$raw"
+  fi
+
+  tr -d '\r' <"$raw" | awk '
     /^[[:space:]]*$/ { next }
     /^[[:space:]]*#/ { next }
-    { sub(/[[:space:]]+$/, "") }
+    { sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
     NF < 2 { next }
     $1 !~ /^(ssh-|ecdsa-|sk-)/ { next }
     { print }
   ' >"$out"
+  rm -f "$raw"
 
   [ -s "$out" ] || die "no public key found in $label"
 }
@@ -110,20 +138,27 @@ revoke_managed_keys() {
 
 help_ssh_grant() {
   cat <<EOF
-$SELF ssh-grant <name> [keyfile]
+$SELF ssh-grant <name> [key]
 
 Copy one or more public keys into ~<name>/.ssh/authorized_keys with the owner
 and mode sshd requires: 700 on ~<name>/.ssh, 600 on the file, both owned by the
 account. Keys that are already there are skipped, so re-running is harmless.
 
-  keyfile   file containing public keys
-            "-" or omitted reads standard input
+  key   a file with public keys                /tmp/agent1.pub
+        the key line itself (quoted!)          "ssh-ed25519 AAAA... laptop"
+        "-" or omitted reads standard input    paste, then Ctrl-D
 
 The account must exist first: authorized_keys lives inside its home.
 
   sudo $SELF create-user agent1
+
+  # paste the whole line from ~/.ssh/agent1.pub, between the quotes
+  sudo $SELF ssh-grant agent1 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... laptop -> agent1"
+
+  # or hand over the file, or paste and press Ctrl-D
   sudo $SELF ssh-grant agent1 /tmp/agent1.pub
-  sudo $SELF ssh-grant agent1 < /tmp/agent1.pub
+  sudo $SELF ssh-grant agent1 -
+
   sudo $SELF ssh-status agent1
 EOF
 }
@@ -209,12 +244,13 @@ cmd_ssh_grant() {
 
 help_ssh_revoke() {
   cat <<EOF
-$SELF ssh-revoke <name> [keyfile]
+$SELF ssh-revoke <name> [key]
 
 Remove keys from ~<name>/.ssh/authorized_keys.
 
-  no keyfile   every key this repo installed for the account
-  keyfile "-"  the keys in that file (or on standard input)
+  no key       every key this repo installed for the account
+  key          a key file, or the key line itself (quoted)
+  "-"          read the keys from standard input
 
 Keys added by hand are never touched, because they were never recorded.
 `remove` calls this automatically, so an account that is stopped or deleted
@@ -222,6 +258,7 @@ also loses the access this repo granted it.
 
   sudo $SELF ssh-revoke agent1
   sudo $SELF ssh-revoke agent1 /tmp/old.pub
+  sudo $SELF ssh-revoke agent1 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... old laptop"
 EOF
 }
 

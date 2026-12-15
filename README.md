@@ -63,11 +63,19 @@ ssh-keygen -t ed25519 -a 100 -C "laptop -> agent1" -f ~/.ssh/agent1
 
 ```sh
 cd ~/Agents/agents
-sudo ./setup.sh ssh-grant agent1 -        # paste the .pub line, then Ctrl-D
-# or, if the file is on the server:
-sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub
+
+# paste the whole line that `cat ~/.ssh/agent1.pub` printed, between the quotes
+sudo ./setup.sh ssh-grant agent1 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... laptop -> agent1"
+
+# other ways to hand over the same line
+sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub   # from a file
+sudo ./setup.sh ssh-grant agent1 -                 # paste, then Ctrl-D
+
 sudo ./setup.sh ssh-status agent1
 ```
+
+Quote the pasted key. The comment at the end often contains `->`, and an
+unquoted `>` makes the shell write a file instead of passing the argument.
 
 `ssh-grant` writes the file as 700/600 and owned by the agent. Doing that by
 hand as root is the usual cause of `Permission denied (publickey)`, because
@@ -92,6 +100,7 @@ ssh agent1
 
 | Symptom                           | Likely cause                                              | Check                                                |
 | --------------------------------- | --------------------------------------------------------- | ---------------------------------------------------- |
+| `not a file and not a public key` | pasted key missing its quotes, or a typo in the path      | wrap the whole line in `"..."`                       |
 | `Permission denied (publickey)`   | key not in *that* account's `authorized_keys`             | `sudo ./setup.sh ssh-status agent1`                  |
 | same, but the key is listed       | wrong owner or mode, or home writable by group/other      | `ssh-status` warns about both                        |
 | password prompt instead           | you connected as another user, or the key was not offered | `ssh -v agent1@host`, look for `Offering public key` |

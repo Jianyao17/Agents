@@ -66,8 +66,8 @@ one piece.
 | `create-user <name>`    | `lib/user.sh`      | account, subuid, linger, registry, AGENTS.md |
 | `instructions <name>`   | `lib/instructions.sh` | render and install `~/.agents/AGENTS.md` |
 | `workspace <name>`      | `lib/workspace.sh` | projects/experiments/worktrees layout     |
-| `ssh-grant <name> [keyfile]` | `lib/ssh.sh`  | install a public key for an account       |
-| `ssh-revoke <name> [keyfile]` | `lib/ssh.sh` | remove the keys this repo installed      |
+| `ssh-grant <name> [key]` | `lib/ssh.sh`  | install a public key for an account       |
+| `ssh-revoke <name> [key]` | `lib/ssh.sh` | remove the keys this repo installed      |
 | `ssh-status [name]`     | `lib/ssh.sh`       | ownership, modes, installed keys          |
 | `install-docker <name>` | `lib/docker.sh`    | rootless Docker into an existing account  |
 | `status [name]`         | `lib/user.sh`      | who is provisioned, daemon state          |
@@ -100,7 +100,13 @@ public key. Create the account first: `authorized_keys` lives inside its home.
 
 ```sh
 sudo ./setup.sh create-user agent1                  # or `provision`
-sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub    # or `-` to read stdin
+
+# the key line itself, quoted
+sudo ./setup.sh ssh-grant agent1 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... laptop -> agent1"
+# from a file, or pasted on stdin until Ctrl-D
+sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub
+sudo ./setup.sh ssh-grant agent1 -
+
 sudo ./setup.sh ssh-status agent1
 ```
 
