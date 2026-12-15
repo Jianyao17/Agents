@@ -85,15 +85,22 @@ hand as root is the usual cause of `Permission denied (publickey)`, because
 your head:
 
 ```sshconfig
-Host agent1
-  HostName 192.168.1.50        # or the tailnet name, see step 4
-  User agent1
-  IdentityFile ~/.ssh/agent1
+Host 192.168.1.50
+    HostName 192.168.1.50        # or the tailnet name, see step 4
+
+Match host 192.168.1.50 user agent1
+    IdentityFile ~/.ssh/agent1
+    IdentitiesOnly yes
+    AddKeysToAgent yes
 ```
 
 ```sh
-ssh agent1
+ssh agent1@192.168.1.50
 ```
+
+Another agent on the same server is one more `Match`, not a second `Host`.
+`IdentitiesOnly yes` offers only that key, and `AddKeysToAgent yes` asks the
+passphrase once — so `ssh-agent` has to be running.
 
 ### If it still fails
 
@@ -104,6 +111,8 @@ ssh agent1
 | `Permission denied (publickey)`   | key not in *that* account's `authorized_keys`             | `sudo ./setup.sh ssh-status agent1`                  |
 | same, but the key is listed       | wrong owner or mode, or home writable by group/other      | `ssh-status` warns about both                        |
 | password prompt instead           | you connected as another user, or the key was not offered | `ssh -v agent1@host`, look for `Offering public key` |
+| `no such identity: ...`           | an `IdentityFile` for another account applies to you      | `ssh -G agent1@host` lists only your key             |
+| `Enter passphrase for key ...`    | key is protected, and not in `ssh-agent` yet              | `ssh-add ~/.ssh/agent1`, then retry                  |
 | `HOST IDENTIFICATION HAS CHANGED` | the server was reinstalled                                | `ssh-keygen -R <host>`                               |
 
 ## 4. Access from anywhere (optional)
@@ -117,7 +126,7 @@ sudo tailscale up
 tailscale status
 ```
 
-Then use the tailnet address from step 3:
+Then use the tailnet address from step 3, in both `Host` and `Match host`:
 
 ```sh
 tailscale ip -4          # 100.x.y.z

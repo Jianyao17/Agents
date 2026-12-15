@@ -120,8 +120,11 @@ The laptop side is your own key pair. Nothing is generated on the server:
 ```sh
 ssh-keygen -t ed25519 -a 100 -C "laptop -> agent1" -f ~/.ssh/agent1
 cat ~/.ssh/agent1.pub                               # paste this on the server
-ssh -i ~/.ssh/agent1 agent1@<host>
+ssh -i ~/.ssh/agent1 agent1@<host>                  # one-off, no config needed
 ```
+
+For regular use, put the key in `~/.ssh/config` instead of carrying `-i`:
+[step 3 of the root README](../README.md#3-let-your-laptop-in).
 
 Keys installed here are recorded in `/var/lib/agents/keys/<name>`. That is what
 lets `ssh-revoke` and `remove` take back exactly the access this repo granted
