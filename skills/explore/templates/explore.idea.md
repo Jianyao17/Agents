@@ -25,7 +25,7 @@ updated: YYYY-MM-DD
 <!-- spec: capability=capability-name -->
 ## ADDED Requirements
 ### Requirement: 1. [Requirement title]
-[Observable behavior in Indonesian].
+Sistem [observable behavior].
 
 #### Scenario: 1a. [Scenario name]
 - **WHEN** [condition]
@@ -36,7 +36,7 @@ updated: YYYY-MM-DD
 - **THEN** [testable result]
 
 ### Requirement: 2. [Requirement title]
-[Observable behavior in Indonesian].
+Sistem [observable behavior].
 
 #### Scenario: 2a. [Scenario name]
 - **WHEN** [condition]

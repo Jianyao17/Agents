@@ -1,6 +1,6 @@
 # Convert to OpenSpec
 
-Read this only when the user asks to convert the exploration artifact into an OpenSpec change. The conversion is mostly copy and reorganize, not rewriting. Do not alter the meaning of any decision.
+Read this only when the user asks to convert the exploration artifact into an OpenSpec change. The conversion is mostly copy and reorganize plus one insertion (the modal verb); it is not a rewrite. Do not alter the meaning of any decision.
 
 ## Read the artifact first
 
@@ -32,10 +32,11 @@ Derive `proposal.md` Impact from What Changes (and Changes, if Stage 2).
 ## Key rules
 
 - **Capability names.** A capability name is kebab-case in verb-noun or noun form (`user-auth`, `language-detection`) and covers one purpose. If one capability would need the word "dan" in its description, split it into separate capabilities and spec files.
+- **Capabilities.** Derive New vs Modified from the operation headings: `ADDED` is New; `MODIFIED`, `REMOVED`, or `RENAMED` is Modified. A capability with both kinds is Modified.
 - **Spec headings.** OpenSpec reads structure from the heading levels: `## ADDED/MODIFIED/REMOVED/RENAMED Requirements`, `### Requirement:`, `#### Scenario:`. Keep them exact; a wrong level fails silently.
-- **Spec files.** Strip the numbering from headings in the output (`Requirement: 1. Title` becomes `Requirement: Title`, `Scenario: 1a. Name` becomes `Scenario: Name`). Keep heading levels. The artifact states behavior without a modal verb, so insert `SHALL` (or `MUST` for a hard constraint) into each requirement statement when writing `spec.md`. Never renumber the artifact itself.
+- **Spec files.** Strip the numbering from headings in the output (`Requirement: 1. Title` becomes `Requirement: Title`, `Scenario: 1a. Name` becomes `Scenario: Name`). Keep heading levels. The artifact states behavior without a modal verb, so insert `SHALL` (or `MUST` for a hard constraint) after the subject of each requirement statement when writing `spec.md`, unless the artifact already includes it (`Sistem dapat ...` becomes `Sistem SHALL dapat ...`). Never renumber the artifact itself.
 - **MODIFIED requirements.** Open `openspec/specs/<capability>/spec.md`, copy the full existing requirement block (header through all scenarios), then apply the artifact's changes. Never write a partial block, and keep the header name identical to the existing spec. If the requirement is not truly changing, use ADDED instead.
-- **`design.md`:** create only if the change is cross-cutting, adds dependencies, changes data significantly, or carries security, performance, or migration risk.
+- **`design.md`:** create only if the change is cross-cutting, adds dependencies, changes data significantly, or carries security, performance, or migration risk. When it is skipped, do not lose open decisions: raise still-open Open Questions to the user and drop historical Non-Goals and Solution Options.
 - **`tasks.md`:** from a Stage 2 artifact, build a checklist from Changes and Verification. From a Stage 1 artifact there is no file list, so do not invent tasks; ask the user whether to leave it to the OpenSpec workflow or inspect the code first.
 
 ## Finish

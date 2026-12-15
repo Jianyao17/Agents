@@ -24,7 +24,7 @@ updated: YYYY-MM-DD
 <!-- spec: capability=capability-name -->
 ## ADDED Requirements
 ### Requirement: 1. [Requirement title]
-[Observable behavior in Indonesian].
+Sistem [observable behavior].
 
 #### Scenario: 1a. [Scenario name]
 - **WHEN** [condition]
@@ -84,6 +84,6 @@ flowchart TD
 - **Q1. [Question?]**<br/>
   Rekomendasi: [Suggested answer with a short reason.]<br/>
   Keputusan: [User decision]
-- **Q3. [New technical question?]**<br/>
+- **Q2. [New technical question?]**<br/>
   Rekomendasi: [Suggested answer with a short reason.]<br/>
   Keputusan: belum diputuskan

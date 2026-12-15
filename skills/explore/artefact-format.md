@@ -91,7 +91,7 @@ Section order: Why → What Changes → Non-Goals → Solution Options (optional
 - Use the exact heading levels: `## ADDED Requirements`, `### Requirement:`, `#### Scenario:`. Never add or drop a `#`.
 - Allowed operations: `## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`, `## RENAMED Requirements`.
 - **Numbering.** The number comes after the word, never before: `### Requirement: 1. ...`, `#### Scenario: 1a. ...` (requirement number + letter: 1a, 1b, 2a). Numbers are never reused or shifted. Deleting a requirement leaves a gap, which is fine; a new requirement takes the next number. User comments and Verification refer to these numbers.
-- The requirement body is a plain Indonesian behavior statement. Do not add `SHALL` or `MUST`; the conversion to OpenSpec inserts the modal verb.
+- The requirement body is an Indonesian sentence with a subject and an observable behavior (for example `Sistem dapat mengatur ulang kata sandi`). Keep the subject; do not add `SHALL` or `MUST`. The conversion to OpenSpec inserts the modal verb after the subject.
 - Every requirement has at least one Scenario written as `**WHEN**` and `**THEN**` bullets. A Scenario must be testable, because it becomes a candidate test.
 - Requirements describe observable behavior, not internal mechanics.
 - **MODIFIED:** include the complete requirement block (header through all scenarios), never a partial edit.
