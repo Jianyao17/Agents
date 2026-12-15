@@ -23,7 +23,7 @@
 
 set -Eeuo pipefail
 
-VERSION="0.3.0"
+VERSION="0.4.0"
 SELF="$(basename -- "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 LIB_DIR="${AGENTS_LIB_DIR:-$SCRIPT_DIR/lib}"
@@ -350,6 +350,8 @@ load_modules
 
 # shellcheck source=lib/user.sh
 source "$LIB_DIR/user.sh"
+# shellcheck source=lib/ssh.sh
+source "$LIB_DIR/ssh.sh"
 # shellcheck source=lib/docker.sh
 source "$LIB_DIR/docker.sh"
 # shellcheck source=lib/workspace.sh

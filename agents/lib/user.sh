@@ -7,7 +7,7 @@
 
 register "create-user <name>" "create the agent account (subuid, linger, registry)"
 register "status [name]" "show provisioned agents and their docker state"
-register "remove <name>" "stop rootless Docker and lingering (--purge deletes the account)"
+register "remove <name>" "stop Docker + lingering, revoke keys (--purge deletes the account)"
 
 # ---------------------------------------------------------------------------
 # Registry: one line per agent, so `status` and `remove` know what exists
@@ -168,11 +168,20 @@ cmd_remove() {
   if ! exists "$NAME"; then
     warn "$NAME does not exist; only its registry entry is cleaned up"
     registry_del
+    forget_repo_keys "$NAME"
     return 0
   fi
 
   if [ "$PURGE" -eq 1 ]; then
     confirm_typed "This deletes $NAME and everything in $(home_of "$NAME")." "REMOVE"
+  fi
+
+  # A stopped or deleted account must not keep the access this repo granted it.
+  # Only recorded keys are dropped, so anything added by hand survives. This
+  # runs after the confirmation above: an aborted purge must not strip access.
+  revoke_managed_keys "$NAME"
+
+  if [ "$PURGE" -eq 1 ]; then
     stop_docker "$NAME"
     run loginctl disable-linger "$NAME" || true
     if [ "$DRY" -eq 1 ]; then

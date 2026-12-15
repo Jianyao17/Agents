@@ -56,5 +56,6 @@ cmd_provision() {
   kv "context" "$CTX"
   say ""
   info "use it: sudo -u $NAME docker ps"
+  info "ssh: sudo $SELF ssh-grant $NAME <keyfile>"
   info "inspect: ./$SELF status $NAME"
 }

@@ -48,6 +48,7 @@ agents/
     ├── user.sh       # create-user, status, remove + subuid/linger/registry
     ├── instructions.sh # instructions — render AGENTS.md for an agent
     ├── workspace.sh  # workspace — projects/experiments/worktrees layout
+    ├── ssh.sh        # ssh-grant, ssh-revoke, ssh-status per account
     ├── docker.sh     # install-docker + rootless binaries/daemon/context
     └── tools.sh      # tools — sample extension, install packages per agent
 ```
@@ -65,9 +66,12 @@ one piece.
 | `create-user <name>`    | `lib/user.sh`      | account, subuid, linger, registry, AGENTS.md |
 | `instructions <name>`   | `lib/instructions.sh` | render and install `~/.agents/AGENTS.md` |
 | `workspace <name>`      | `lib/workspace.sh` | projects/experiments/worktrees layout     |
+| `ssh-grant <name> [keyfile]` | `lib/ssh.sh`  | install a public key for an account       |
+| `ssh-revoke <name> [keyfile]` | `lib/ssh.sh` | remove the keys this repo installed      |
+| `ssh-status [name]`     | `lib/ssh.sh`       | ownership, modes, installed keys          |
 | `install-docker <name>` | `lib/docker.sh`    | rootless Docker into an existing account  |
 | `status [name]`         | `lib/user.sh`      | who is provisioned, daemon state          |
-| `remove <name>`         | `lib/user.sh`      | stop Docker + lingering, keep the account |
+| `remove <name>`         | `lib/user.sh`      | stop Docker, revoke keys, keep the account |
 | `remove <name> --purge` | `lib/user.sh`      | also delete the account and its home      |
 | `tools <name> [pkg...]` | `lib/tools.sh`     | list or install tools for an agent        |
 
@@ -81,11 +85,52 @@ sudo ./setup.sh provision agent1 --smoke      # full run + container test
 sudo ./setup.sh workspace agent1              # projects/experiments/worktrees
 sudo ./setup.sh instructions agent1           # refresh ~/.agents/AGENTS.md
 sudo ./setup.sh tools agent1 htop tmux        # give the agent some tools
+sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub  # let a laptop in
+sudo ./setup.sh ssh-status agent1             # owner, mode, key count
 sudo ./setup.sh status
 sudo ./setup.sh remove agent1 --purge         # typed confirmation, or --force
 ```
 
 A second agent is just another name: `sudo ./setup.sh provision agent2`.
+
+## SSH access
+
+An agent account is created without a usable password, so the only way in is a
+public key. Create the account first: `authorized_keys` lives inside its home.
+
+```sh
+sudo ./setup.sh create-user agent1                  # or `provision`
+sudo ./setup.sh ssh-grant agent1 /tmp/agent1.pub    # or `-` to read stdin
+sudo ./setup.sh ssh-status agent1
+```
+
+`ssh-grant` creates `~agent1/.ssh` as 700 and `authorized_keys` as 600, both
+owned by the account. Getting that wrong is the usual reason `sshd` answers
+`Permission denied (publickey)` without saying anything useful, so the command
+does the chown and chmod itself instead of relying on `>>`.
+
+The laptop side is your own key pair. Nothing is generated on the server:
+
+```sh
+ssh-keygen -t ed25519 -a 100 -C "laptop -> agent1" -f ~/.ssh/agent1
+cat ~/.ssh/agent1.pub                               # paste this on the server
+ssh -i ~/.ssh/agent1 agent1@<host>
+```
+
+Keys installed here are recorded in `/var/lib/agents/keys/<name>`. That is what
+lets `ssh-revoke` and `remove` take back exactly the access this repo granted
+and leave hand-added keys alone:
+
+```sh
+sudo ./setup.sh ssh-revoke agent1          # every key this repo installed
+sudo ./setup.sh ssh-revoke agent1 old.pub  # one specific key
+sudo ./setup.sh remove agent1              # revokes too, account kept
+```
+
+VS Code connects through the same account with the **Remote - SSH** extension.
+On first connect it installs itself into `~agent1/.vscode-server`; there is no
+server-side daemon and no extra port. `ssh-status` reports how many version
+directories have piled up there.
 
 ## Adding a command
 
@@ -159,4 +204,7 @@ are skipped.
 - Rootless binaries come from `PATH` → distro package → official user-local
 bundle; `--repo` additionally allows Docker's official package repository.
 - State lives in `/var/lib/agents/registry` (override with `AGENTS_STATE_DIR`).
+  Keys installed by `ssh-grant` are recorded next to it, in
+  `/var/lib/agents/keys/<name>`, which is how `ssh-revoke` knows what it may
+  remove.
 - Requires systemd, one of apt/dnf/pacman/zypper/apk/yum, and `sudo`.
