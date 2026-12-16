@@ -25,7 +25,9 @@ another language.
    read only matching sections.
 5. If repository guidance specifies a commit style or format, follow it.
 6. Otherwise, read `format.md` and use its General Conventional Commit fallback.
-7. Describe the actual behavior change, not filenames. Return the subject first,
-   then an optional body. Return only the message.
+7. Describe the actual behavior change, not filenames. Return the subject
+   first; add a body only when the subject cannot carry the reason or impact.
+   A body is one paragraph or at most three short bullets — no headings.
+   Return only the message.
 8. Never run `git add`, `git commit`, `git commit --amend`, or `git reset`
    unless the user explicitly asks.

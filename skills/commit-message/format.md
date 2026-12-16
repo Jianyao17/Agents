@@ -15,7 +15,9 @@ commit style:
 - Keep the subject lowercase after the colon, with no trailing period and at
   most 72 characters.
 - Describe behavior change, not files touched.
-- Add a body only when the reason or impact is not clear from the subject.
+- A body is optional: add one only when the reason or impact is not clear from
+  the subject.
+- Keep the body to one paragraph or at most three short bullets — no headings.
 - Wrap body lines at 72 characters.
 - Use `BREAKING CHANGE:` in the body for incompatible changes.
 - Keep one logical change per commit.
