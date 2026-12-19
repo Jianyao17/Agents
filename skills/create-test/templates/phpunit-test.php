@@ -19,6 +19,7 @@ class UsersTest extends TestCase
 
     private User $admin;
 
+    /** Prepare shared fixtures before each test. */
     protected function setUp(): void
     {
         parent::setUp();

@@ -21,8 +21,8 @@ Template: `templates/phpunit-test.php`
 ## Setup, fixtures, and helpers
 
 - Shared setup in `setUp()`: call `parent::setUp()`, seed base data (e.g. `$this->seed(UserSeeder::class)`), and resolve typed fixture properties.
-- One-off setup stays inside that case's Arrange.
-- Repeated data creation uses private helpers/builders with a one-line docblock, e.g. `makeUser()`, `userWithRole()`.
+- One-off setup stays inside that case's Arrange. Repeated data creation uses private helpers/builders, e.g. `makeUser()`, `userWithRole()`.
+- Give every helper function/method a simple one-line docblock describing its purpose.
 
 ## Assertions and determinism
 
