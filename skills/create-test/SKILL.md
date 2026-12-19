@@ -145,6 +145,8 @@ Translate the footer and reply keywords to the current conversation language. Th
 
 Every generated test follows this standard format regardless of language or framework. It mirrors the review list: case title and precondition first, then a three-part body. Follow each language/framework convention for casing, separators, declarations, setup hooks, assertions, and comment syntax; the matching reference shows the native form.
 
+Match the stack template's exact code layout: indentation, spacing, blank lines, brace placement (closing `}` on its own line, never at the end of a code line), and declaration/closure layout. Use existing project tests to mirror naming, runner, setup, and assertion conventions, not to override this template formatting.
+
 ### File layout
 
 Test files are ordered consistently: imports → test class/suite/group → shared setup/fixtures → private helpers → numbered test cases.
