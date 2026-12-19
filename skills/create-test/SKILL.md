@@ -225,7 +225,8 @@ The body follows Arrange – Act – Assert with section comments in the languag
 
 - Setup shared by all cases in a file lives in the stack's shared setup hook or fixtures: seeding base data, logging in a default role, creating shared fixture values.
 - Setup needed by only one case stays inside that case's Arrange.
-- Repeated data creation uses a private helper/builder with a one-line docblock, e.g., `makeUser()`, `makeOrder()`, `userWithRole()`.
+- Repeated data creation uses a private helper/builder, e.g., `makeUser()`, `makeOrder()`, `userWithRole()`.
+- Give every private helper function, builder, and helper method a simple one-line comment/docblock in the language's native syntax describing what it prepares or returns.
 - Use helpers to avoid copy-pasted Arrange blocks, but do not over-abstract one-off setup.
 
 ### Stack references
