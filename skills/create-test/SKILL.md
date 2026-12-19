@@ -238,3 +238,4 @@ The body follows Arrange – Act – Assert with section comments in the languag
 | Python (pytest) | `references/python-pytest.md` | `templates/pytest-test.py` |
 | Go (testing) | `references/go-testing.md` | `templates/go-test.go` |
 | Java (JUnit 5) | `references/java-junit5.md` | `templates/junit5-test.java` |
+| C# / .NET (xUnit, NUnit, MSTest) | `references/csharp-dotnet.md` | `templates/xunit-test.cs` |
