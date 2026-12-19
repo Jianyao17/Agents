@@ -2,55 +2,72 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
- * Template: PHPUnit / Laravel Feature test.
- * Replace placeholders, keep the universal metadata + AAA format,
+ * Reference template: Laravel Feature test.
+ * Keep this structure; replace example domain and data with the reviewed plan,
  * and mirror the target project's existing conventions.
  */
-class <Feature>Test extends TestCase
+class UsersTest extends TestCase
 {
     use RefreshDatabase;
 
-    // Shared fixture properties, for example:
-    // private User $admin;
+    private User $admin;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->seed(UserSeeder::class);
+        $this->admin = User::where('role', 'Admin')->firstOrFail();
+    }
 
-        // Shared setup: seed base data and resolve shared fixtures.
-        // Example: $this->seed(UserSeeder::class);
-        // Example: $this->admin = User::where('role', 'Admin')->firstOrFail();
+    /** Build repeated test data. */
+    private function makeUser(array $overrides = []): User
+    {
+        return User::factory()->create($overrides);
     }
 
     /**
-     * Build repeated test data.
-     * Example: private function makeUser(array $overrides = []): User
-     */
-    // private function make<Thing>(array $overrides = []): <Model> { ... }
-
-    /**
-     * Test Case 01 - <short behavior title>
+     * Test Case 01 - Create User with Valid Data
      *
      * Precondition:
-     * 1. <initial condition>
+     * 1. Logged in as Admin
+     * 2. Another user "existing_staff" already exists
+     * 3. Username "new_staff" is not registered
      */
-    public function test_01_<Action>_<Condition>_<Outcome>(): void
+    public function test_01_CreateUser_ValidData_Succeeds(): void
     {
         // Arrange
-        // <short description of preparation>
-        // Example: $this->actingAs($this->admin);
+        // Log in as Admin, create an existing user, and record the user count
+        $this->actingAs($this->admin);
+        $this->makeUser(['username' => 'existing_staff']);
+        $countBefore = User::count();
 
         // Act
-        // <short description of action under test>
-        $res = <action>;
+        // Submit the add-user form with valid data
+        $res = $this->post('/admin/users', [
+            'username' => 'new_staff',
+            'password' => 'password123',
+            'no_telp' => '081234567890',
+            'role' => 'Staff-In',
+        ]);
 
         // Assert
-        // <short description of expected result>
-        // Example: $res->assertHasNoErrors();
-        // Example: $this->assertDatabaseHas('<table>', ['<column>' => '<value>']);
+        // New user is stored correctly while the existing user remains
+        $res->assertRedirect('/admin/users')
+            ->assertSessionHasNoErrors();
+
+        $user = User::where('username', 'new_staff')->firstOrFail();
+
+        $this->assertSame('Staff-In', $user->role);
+        $this->assertSame('081234567890', $user->no_telp);
+        $this->assertTrue(Hash::check('password123', $user->password));
+        $this->assertSame($countBefore + 1, User::count());
+        $this->assertDatabaseHas('users', ['username' => 'existing_staff']);
     }
 }
