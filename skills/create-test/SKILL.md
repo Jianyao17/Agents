@@ -24,15 +24,10 @@ The review plan is an approval gate: never create or edit test files before the 
 
 ## Rules
 
-- Inspect the request and codebase before proposing test cases.
-- Use the base test code format below as the standard convention for generated tests across languages and frameworks; references and templates adapt native syntax. Mirror existing project conventions for test layout, helpers, fixtures, and runner.
-- Load only the relevant `references/<stack>.md` and `templates/<stack>.*` after detecting the stack.
-- One test case tests one behavior. Test public behavior, not private implementation details.
-- Do not duplicate behavior already covered by existing tests.
-- Present the review plan using markdown lists (never tables) before writing code.
+- Use the base test code format below as the standard convention across languages and frameworks; the matching reference and template adapt native syntax.
+- Create or modify only test files for confirmed cases. Never modify production code, test configuration, manifests, or lockfiles to make tests pass; if a test needs such a change, stop and report it and ask first.
 - Ask permission before installing missing tools or dependencies. Never install them automatically.
-- Never modify production code, test configuration, manifests, or lockfiles to make tests pass; propose the change and ask first.
-- Run only targeted tests with an available runner. Never run destructive database commands (`migrate:fresh`, `db:wipe`, and similar) or touch production environments.
+- Never run destructive database commands (`migrate:fresh`, `db:wipe`, and similar) or touch production environments.
 - Write the review plan and reports in the current conversation language.
 - Generated test code (test names, metadata, comments) defaults to English, unless the user requests another language or the surrounding code/tests use a different language.
 
@@ -63,12 +58,12 @@ The review plan is an approval gate: never create or edit test files before the 
   - side effects (database, events, notifications)
   - related-data isolation
 - Choose the lowest test level that still tests real behavior. Prefer **Unit** when logic is isolated; use **Integration** for database, HTTP, framework/UI component, or other boundary interactions.
-- Do not duplicate already-covered behavior. One test case = one behavior; do not test private implementation details.
+- One test case tests one behavior. Test public behavior, not private implementation details. Do not duplicate behavior already covered by existing tests.
 - Assign stable case IDs (`TC-01`, `TC-02`, ...) sequentially for the plan. When extending an existing test file, continue after its highest existing case number instead of renumbering existing cases.
 
 ### 3. Present the test-case review plan
 
-- Output the plan using the review format below. No tables and no test code yet.
+- Output the plan using the review format below. No test code yet.
 - Include a tools/permission section only when something needed is missing.
 - Wait for confirmation before proceeding:
   - `yes` (or the conversation-language equivalent) — write the tests exactly as planned.
@@ -79,10 +74,8 @@ The review plan is an approval gate: never create or edit test files before the 
 
 ### 4. Write test code
 
-- After explicit confirmation, read the matching stack reference and template.
-- Follow the standard base test code format below. Map each reviewed case's `Precondition` / `Action` / `Expected` directly to the test's Arrange / Act / Assert setup, action, and assertions.
-- Keep case IDs stable; append new cases with the next numbers rather than renumbering existing ones.
-- Create or modify only test files for confirmed cases. Do not touch production code, test config, manifests, or lockfiles. If tests need such a change, stop and report it.
+- After explicit confirmation, follow the base test code format and the loaded stack reference and template.
+- Map each reviewed case's `Precondition` / `Action` / `Expected` directly to the test's Arrange / Act / Assert setup, action, and assertions.
 - If `allow` was given, run only the proposed install command, then continue writing tests.
 
 ### 5. Run and report
@@ -91,14 +84,13 @@ The review plan is an approval gate: never create or edit test files before the 
 - If a runner, dependency, or config is missing, stop and request permission with a concrete proposed command. Without permission, tests may still be written after plan approval, but clearly state they were not run.
 - Report passed/failed cases by their case IDs.
 - Distinguish environment failures (missing database, missing config, connection error) from test assertion failures.
-- If a test itself is malformed, fix the test. If a failure reveals product behavior, report it instead of silently changing production code.
-- Do not modify `phpunit.xml`, `vitest.config.*`, `pytest.ini`, lockfiles, or production source to force success; propose the change and request consent.
+- If a test itself is malformed, fix the test. If a failure reveals product behavior, report it.
 
 ## Review format shown in chat / terminal
 
 Use markdown list sections — no tables. One case = one behavior. `Precondition`, `Action`, and `Expected` map to Arrange, Act, and Assert in the generated test. `Note` is optional and only shown when a business rule or ambiguity matters.
 
-Write chat headings and prose in the current conversation language. The template below is in English.
+Write chat headings and prose in the current conversation language. The template below is in English. In each case heading, show the planned test name (for example `test_01_CreateUser_ValidData_Succeeds`) instead of the test file path.
 
 ```markdown
 ## Test Plan — <Feature Name>
@@ -112,7 +104,7 @@ Write chat headings and prose in the current conversation language. The template
 
 ### Unit (<count>)
 
-#### TC-01 · Unit · `<test file>`
+#### TC-01 · Unit · `<test name>`
 **<Short behavior title>**
 - Precondition: <initial condition; separate with ";">
 - Action: <what is done>
@@ -121,7 +113,7 @@ Write chat headings and prose in the current conversation language. The template
 
 ### Integration (<count>)
 
-#### TC-02 · Integration · `<test file>`
+#### TC-02 · Integration · `<test name>`
 **<Short behavior title>**
 - Precondition: <initial condition>
 - Action: <what is done>
@@ -220,16 +212,12 @@ Precondition:
 
 ### Body format
 
-The body always follows Arrange – Act – Assert with section comments, adapted to the language's comment syntax:
+The body follows Arrange – Act – Assert with section comments in the language's comment syntax. Give each section a one-line description; omit Arrange only when there is nothing to prepare.
 
-- `// Arrange` — prepare data, set up state, login, freeze time, seed. Omit the section when there is nothing to prepare. Include a one-line comment explaining what is being prepared.
-- `// Act` — perform the action under test (submit form, invoke component action, send HTTP request, call function).
-- `// Assert` — verify the outcome. Include a one-line comment describing the expected result.
-- One test checks one behavior. Multiple Act/Assert cycles are allowed only for sequential steps of one scenario in the same test (e.g., pagination page 1 then page 2), each with its own section comments.
-- Store the action result in a variable so assertions can chain, using idiomatic naming for the language/project.
-- After an action mutates persisted data, reload/refresh it before asserting.
-- Assertions are explicit and concrete: exact values, database rows/counts/missing rows, dispatched events/notifications, validation errors, visible/absent text. Do not assert only "no error".
-- Keep tests deterministic: freeze time at the start of Arrange using the project's time-control mechanism, avoid real current time, and never depend on test execution order.
+- `// Arrange` — prepare data/state, login, seed, and freeze time.
+- `// Act` — perform the action under test (submit form, call component action, send HTTP request, call function). Store the result in an idiomatically named variable so assertions can chain; reload/refresh persisted data after mutations.
+- `// Assert` — verify concrete outcomes: exact values, database rows/counts/missing rows, events/notifications, validation errors, visible/absent text. Never assert only "no error".
+- Multiple Act/Assert cycles are allowed only for sequential steps of one scenario (e.g., pagination page 1 then page 2), each with its own comments. Keep tests deterministic: freeze time in Arrange, avoid real current time, and never depend on test order.
 
 ### Shared setup and helpers
 
