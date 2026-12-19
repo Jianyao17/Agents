@@ -1,44 +1,38 @@
 # Python — pytest
 
-Load this reference for Python projects using pytest (or pytest-compatible setups).
+Load when: testing a Python project with pytest (or a pytest-compatible setup).
+Template: `templates/pytest-test.py`
 
 ## Detection and runner
 
 - Manifests/config: `pyproject.toml`, `pytest.ini`, `tox.ini`, `setup.cfg`, `conftest.py`, and existing `tests/test_*.py` files.
-- Inspect existing tests for fixtures, `conftest.py` helpers, markers, directory layout, and assertion style.
-- Respect the project environment: prefer an existing virtual environment or runner command (`uv run pytest`, `poetry run pytest`, `python -m pytest`, or `pytest` as configured by the project).
-- Targeted command: `pytest tests/test_foo.py::test_bar` (or `python -m pytest tests/test_foo.py::test_bar`).
-- If pytest or a plugin is missing, propose a concrete command such as `python -m pip install pytest` (or the project's dependency manager equivalent) and ask permission. Never install automatically and never edit `pyproject.toml`, lockfiles, or pytest config without consent.
+- Inspect existing tests for fixtures, `conftest.py` helpers, markers, layout, assertion style, and runner environment.
+- Respect the existing environment: prefer `uv run pytest`, `poetry run pytest`, `python -m pytest`, or `pytest` as configured.
+- Targeted command: `pytest tests/test_foo.py::test_bar` (or `python -m pytest ...`).
+- Missing runner/plugin: propose the project-appropriate install/config command and ask permission; never install or edit `pyproject.toml`, lockfiles, or pytest config without consent.
 
-## Conventions
+## File layout and naming
 
-- File layout: imports → module/class → shared fixtures (`conftest.py` or local fixtures) → private helpers → numbered test functions.
-- Use `#` metadata comments and identifier-based test names:
-  ```python
-  # Test Case 01 - <short behavior title>
-  #
-  # Precondition:
-  # 1. <initial condition>
-  def test_01_<action>_<condition>_<outcome>():
-      # Arrange
-      # <preparation>
+- Order: imports → module/class → shared fixtures (`conftest.py` or local) → private helpers → numbered test functions.
+- Use `#` metadata comments and lowercase `snake_case` test names: `def test_01_create_user_valid_data_succeeds():`.
+- Class-based tests keep the metadata and number in the method name; mirror the project's module/class style.
+- Behavior wording defaults to English unless the user requests another language or surrounding code/tests use one.
 
-      # Act
-      # <action under test>
-      result = ...
+## Setup, fixtures, and helpers
 
-      # Assert
-      # <expected result>
-      assert result == ...
-  ```
-- Follow Python/PEP 8 naming: test functions use lowercase `snake_case`, for example `def test_01_create_user_valid_data_succeeds():`. Keep the case number in the function name; behavior wording defaults to English unless the user requests another language or the surrounding code uses one.
-- Body sections use `# Arrange`, `# Act`, and `# Assert` comments, each followed by a one-line description. Omit Arrange when there is nothing to prepare.
-- Shared setup uses pytest fixtures (`@pytest.fixture` in the test module or `conftest.py`); one-off setup stays inside the test's Arrange. Repeated data creation uses a private helper (for example `make_user(...)`) with a one-line docstring.
-- Assertions are explicit and concrete: exact values, collection contents, attributes, exceptions with `pytest.raises(...)`, and side effects. Do not assert only "no error".
-- Use `monkeypatch`, `tmp_path`, or `mocker`/`pytest-mock` only when already available in the project. Do not add plugins without permission.
-- Deterministic time: use `freezegun` (`freeze_time`) or another existing time-freezing helper only if it is already a project dependency; otherwise inject a clock/time value through fixtures or parameters. Never depend on real current time or test execution order.
-- Integration tests use the project's existing fixtures for database, services, or HTTP clients. Do not provision databases/Docker or run destructive database commands without permission.
-- Context: class-based tests keep the same metadata comment and number in the method name (`def test_01_...`); follow the project's existing class/module style first.
+- Shared setup uses pytest fixtures (`@pytest.fixture` in the module or `conftest.py`); one-off setup stays inside that case's Arrange.
+- Every helper function and fixture gets a simple one-line docstring; repeated data creation uses a private helper such as `make_user(...)`.
+- Use `monkeypatch`, `tmp_path`, or `mocker` only when already available in the project.
+
+## Assertions and determinism
+
+- Assert concrete outcomes: exact values, collection contents, attributes, `pytest.raises(...)`, and side effects. Never assert only "no error".
+- Determinism: use `freezegun` or another existing time helper only if already a dependency; otherwise inject a clock/time value through fixtures or parameters. Never depend on real current time or test order.
+
+## Integration notes
+
+- Use existing fixtures and setup for databases, services, or HTTP clients; do not provision databases/Docker or run destructive database commands without permission.
+- Do not add plugins or pytest configuration without permission.
 
 ## Format mapping
 
@@ -53,4 +47,5 @@ Load this reference for Python projects using pytest (or pytest-compatible setup
 
 ## Parameterized tests
 
-Default to one test per reviewed scenario. For pure input-output matrices, `@pytest.mark.parametrize` is acceptable. Keep each row's `TC-NN` traceable in `ids` and preserve the metadata/precondition format. If rows represent separate reviewed behaviors, prefer separate test functions.
+- Default to one test per reviewed scenario. For pure input-output matrices, `@pytest.mark.parametrize` is acceptable.
+- Keep each row's `TC-NN` traceable in `ids` and preserve the metadata/precondition format; separate reviewed behaviors stay separate test functions.
