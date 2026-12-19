@@ -1,34 +1,65 @@
-// Template: Vitest test. Replace placeholders, keep the universal
-// metadata + AAA format, and mirror the target project's conventions.
+// Reference template: Vitest / Jest test (shown with Vitest).
+// Keep this structure and exact code layout; replace the example domain and
+// data with the reviewed plan, and mirror the target project's conventions.
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { UserService, type CreateUserInput, type UserRepository } from '../src/users/UserService';
 
-describe('<Feature>', () => {
-  // Shared fixture values, for example:
-  // let admin: User;
+describe('UserService', () => {
+  let repository: {
+    findByUsername: ReturnType<typeof vi.fn>;
+    save: ReturnType<typeof vi.fn>;
+  };
+  let service: UserService;
 
+  /** Reset mocks and rebuild the service before each case. */
   beforeEach(() => {
-    // Shared setup / reset between cases.
-    vi.clearAllMocks();
+    repository = {
+      findByUsername: vi.fn().mockResolvedValue(null),
+      save: vi.fn(),
+    };
+    service = new UserService(repository as unknown as UserRepository);
   });
 
-  // Private helper / data builder, for example:
-  // function makeUser(overrides: Partial<User> = {}): User { ... }
+  /** Build repeated test data. */
+  function makeInput(overrides: Partial<CreateUserInput> = {}): CreateUserInput {
+    return {
+      username: 'new_staff',
+      password: 'password123',
+      role: 'staff',
+      ...overrides,
+    };
+  }
 
-  // Test Case 01 - <short behavior title>
+  // Test Case 01 - Create User with Valid Data
   //
   // Precondition:
-  // 1. <initial condition>
-  it('TC-01 - <behavior sentence>', () => {
+  // 1. Username "new_staff" is not registered
+  it('TC-01 - Create user with valid data succeeds', async () => {
     // Arrange
-    // <short description of preparation>
+    // Prepare valid input and a repository without "new_staff"
+    const input = makeInput();
+    repository.findByUsername.mockResolvedValue(null);
+    repository.save.mockImplementation(async (user) => ({ id: 'user-1', ...user }));
 
     // Act
-    // <short description of the action under test>
-    const res = <action>;
+    // Create the user through the service
+    const result = await service.create(input);
 
     // Assert
-    // <short description of the expected result>
-    expect(res).toBe(<expected>);
+    // New user is saved with a hashed password and returned with an ID
+    expect(repository.findByUsername).toHaveBeenCalledWith('new_staff');
+    expect(repository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        username: 'new_staff',
+        passwordHash: 'hashed:password123',
+        role: 'staff',
+      }),
+    );
+    expect(result).toEqual({
+      id: 'user-1',
+      username: 'new_staff',
+      role: 'staff',
+    });
   });
 });
